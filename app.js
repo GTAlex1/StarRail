@@ -13,7 +13,7 @@ var fmt=function(n,d){return Number(n||0).toLocaleString("es-ES",{minimumFractio
 var num=function(v,f){var x=Number(v);return Number.isFinite(x)?x:(f||0)};
 var img=function(path,cls,alt){return path?'<img loading="lazy" class="'+(cls||"avatar")+'" alt="'+esc(alt||"")+'" src="'+RES+encodeURI(path)+'">':'<div class="avatar" style="display:grid;place-items:center;color:#aa92ff">✦</div>'};
 var icon=function(id){return id?img("icon/character/"+id+".png","avatar-icon","Icono de personaje"):'<span class="spark">✦</span>'};
-var imgChar=function(c){return c&&c.asset?img("image/character_portrait/"+c.asset+".png","avatar",c.name):'<div class="avatar" style="display:grid;place-items:center;color:#d9c3e9">✧</div>'};
+var imgChar=function(c){return c&&c.asset?img("image/character_preview/"+c.asset+".png","avatar character-preview",c.name):'<div class="avatar" style="display:grid;place-items:center;color:#d9c3e9">✧</div>'};
 var imgLC=function(id){return id?img("image/light_cone_portrait/"+id+".png","avatar", "Cono"):""};
 var RELIC_SETS={"114":"Mensajero del espacio hackeado","129":"Chica mágica de hazañas gloriosas","130":"Adivino de alcance remoto","133":"Plañidera iluminaestrellas","101":"Transeúnte de la nube pasajera","102":"Pistolera de la espiga silvestre"};
 var PLANARS={"325":"Etapa cero de Punklorde","329":"Alegría efímera divina","308":"Vonwacq el vivaz","310":"Quilla rota","304":"La Belobog de los Arquitectos","":"Por decidir"};
