@@ -3,3 +3,20 @@
 /* Compact character cards: focus on the character rather than splash effects. */
 .avatar.character-preview{object-fit:cover;object-position:center top;background:linear-gradient(180deg,#49394f,#30283e 75%,#211e30);}
 .team-images .character-preview{aspect-ratio:3/4;}
+
+/* Agenda priorities */
+.objective.goal-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 12px;margin:9px 0;border:1px solid #39334e;border-radius:12px;background:linear-gradient(110deg,#242137,#1b1a2a);transition:border-color .18s,background .18s}
+.objective.goal-row:hover{border-color:#75618f;background:#29243c}
+.goal-info{min-width:0}.goal-info strong{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.goal-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:7px;color:var(--muted);font-size:11px}
+.goal-priority{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:650}.goal-priority:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.priority-alta{color:#efb0b8}.priority-media{color:#e5c48d}.priority-baja{color:#91c9b9}
+.goal-check{position:relative;display:grid;place-items:center;width:24px;height:24px;cursor:pointer}
+.goal-check input{appearance:none;position:absolute;inset:0;width:24px;height:24px;margin:0;border:1px solid #746589;border-radius:7px;background:#141322;cursor:pointer}
+.goal-check span{position:relative;pointer-events:none;color:#172c27;font-size:16px;font-weight:800;opacity:0}
+.goal-check input:checked{background:#80d2b1;border-color:#80d2b1}.goal-check input:checked+span{opacity:1}
+.goal-check input:focus-visible,.goal-actions button:focus-visible{outline:2px solid #c6a9ec;outline-offset:3px}
+.goal-actions{flex-wrap:nowrap;gap:6px;margin:0!important}.goal-actions .btn{width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:16px;border-color:transparent;background:transparent;color:#b9aecf}
+.goal-actions .btn:hover{background:#3a304e;border-color:#64547d;color:#fff}.goal-actions .danger:hover{background:#462b3d;color:#f1b3c0;border-color:#784459}
+.goal-row.done{opacity:.68;background:#171e26}.goal-row.done .goal-info strong{color:#a5a9b5}
+@media(max-width:460px){.objective.goal-row{gap:8px;padding:12px 9px}.goal-actions{gap:2px}.goal-actions .btn{width:27px;height:30px}.goal-info strong{font-size:12px}}
