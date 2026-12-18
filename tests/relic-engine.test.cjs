@@ -47,6 +47,6 @@ for(const page of ['inicio','equipos','personajes','simulador','reliquias','obje
 A.ui.relicFilter='sw';A.ui.showRelicForm=true;A.ui.page='reliquias';A.render();assert(nodes.get('#app').innerHTML.includes('id="rmainKey"'));
 A.state.characters.sw.buildMode='relics';A.ui.page='personajes';A.render();assert(nodes.get('#app').innerHTML.includes('Bonificaciones adicionales'));
 A.state.relics.push({id:'test',owner:'sw',setId:'114',slot:'Cabeza',level:15,mainKey:'hpFlat',subs:{spd:10}});A.ui.page='simulador';A.render();assert(nodes.get('#app').innerHTML.includes('Pasivas de reliquias'));
-A.ui.page='personajes';A.ui.char='sw';A.ui.conePicker='sw';A.ui.coneQuery='Champigaga';A.render();assert(nodes.get('#app').innerHTML.includes('1 de 172 conos'));assert(nodes.get('#app').innerHTML.includes('Batalla campal'));assert(nodes.get('#app').innerHTML.includes('image/light_cone_preview/21064.png'));
+A.ui.page='personajes';A.ui.char='sw';A.ui.conePicker='sw';A.ui.coneQuery='Champigaga';A.render();assert(nodes.get('#app').innerHTML.includes('1 de 172 conos'));assert(nodes.get('#app').innerHTML.includes('Batalla campal'));assert(nodes.get('#app').innerHTML.includes('data-action="toggle-cones" data-char-id="sw"'));assert(nodes.get('#app').innerHTML.includes('image/light_cone_preview/21064.png'));
 console.log('UI render, cone catalog and storage passed.');
 
