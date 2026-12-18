@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11111e">
+  <meta name="description" content="HSR Agenda 2030, planificador personal de megaequipos de Honkai: Star Rail.">
+  <title>HSR — Agenda 2030</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/icon/character/1511.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio"><span class="brand-glyph">✦</span><span><strong>AGENDA <em>2030</em></strong><small>HONKAI · STAR RAIL</small></span></a>
+      <nav class="nav" aria-label="Secciones">
+        <button data-nav="inicio" class="selected"><span>◈</span> Vista general</button>
+        <button data-nav="equipos"><span>◉</span> Megaequipos</button>
+        <button data-nav="personajes"><span>✦</span> Personajes</button>
+        <button data-nav="simulador"><span>⌁</span> Simulador</button>
+        <button data-nav="reliquias"><span>◇</span> Reliquias</button>
+        <button data-nav="objetivos"><span>✓</span> Objetivos</button>
+        <button data-nav="tiradas"><span>✧</span> Tiradas</button>
+        <button data-nav="fuentes"><span>≡</span> Datos y fuentes</button>
+      </nav>
+      <div class="side-bottom"><div class="saving"><span class="save-dot"></span> Guardado en este dispositivo</div><button id="export" class="smallbtn">↓ Exportar JSON</button><button id="import" class="smallbtn">↑ Importar JSON</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb"><span>KAZUS</span> / <strong id="crumb">Vista general</strong></div><div class="profile"><span class="profile-initial">K</span><span>Agenda 2030<small>Planificador personal</small></span></div></header>
+      <div class="content" id="app" aria-live="polite"></div>
+      <footer>HSR — Agenda 2030 · Proyecto no oficial · Datos editables · <a href="https://github.com/GTAlex1/StarRail" target="_blank" rel="noopener noreferrer">Código en GitHub</a></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
