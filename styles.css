@@ -33,3 +33,35 @@ button,input,select,textarea{font-family:inherit}
 .cardline .right{font-size:23px;font-weight:750;letter-spacing:-.04em;color:var(--gold);min-width:52px}
 .cardline strong{font-size:14px}.cardline small{font-size:12px}
 @media(max-width:460px){.goal-actions .btn{width:32px;height:34px;font-size:21px}.cardline .right{font-size:21px}}
+
+
+/* Laboratorio de reliquias */
+.build-stat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+.build-stat{min-width:0;background:#11111e;border:1px solid var(--border);border-radius:8px;padding:12px 10px;display:grid;gap:7px}
+.build-stat small{font-size:11px;color:var(--muted);line-height:1.2}.build-stat strong{font-size:clamp(16px,2vw,24px);font-variant-numeric:tabular-nums;color:#f5e8d0;letter-spacing:-.04em}
+.build-details,.set-detail,.catalog-panel{margin:12px 0;border:1px solid var(--border);border-radius:10px;background:#141422;overflow:hidden}
+.build-details>summary,.catalog-panel>summary{cursor:pointer;padding:15px 16px;font-weight:650;color:#ddd5ec}
+.build-details[open]>summary,.catalog-panel[open]>summary{border-bottom:1px solid var(--border)}
+.build-details>.form-grid,.build-details>.checkrow{padding:14px 16px}
+.equipped-mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+.equip-mini{min-width:0;display:grid;justify-items:center;gap:6px;padding:10px 6px;border:1px solid #49405e;background:linear-gradient(160deg,#2b2640,#171725);border-radius:9px;color:#ded6ef}
+.equip-mini:hover{border-color:var(--gold);background:#352c44}
+.equip-mini img,.empty-slot{width:53px;height:53px;object-fit:contain;display:grid;place-items:center}
+.empty-slot{font-size:32px;color:#b292dc}.equip-mini strong{font-size:12px}.equip-mini small{font-size:10px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set-pills{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.relic-set-pill{display:flex;align-items:center;gap:8px;background:#201e31;border:1px solid #49405e;padding:6px 10px;border-radius:8px;font-size:12px;max-width:100%}
+.relic-set-pill img{width:32px;height:32px;object-fit:contain}.relic-set-pill small{display:block;color:var(--green);font-size:10px;margin-top:3px}
+.inventory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0}
+.inventory-slot{min-width:0;align-self:start;padding:15px}.relic-piece{border:1px solid #50415d;background:linear-gradient(145deg,#2a2238,#181725);border-radius:10px;padding:12px;margin:12px 0 0}
+.piece-head{display:flex;gap:10px;align-items:center}.piece-head img,.piece-head .empty-slot{width:54px;height:54px;object-fit:contain;flex-shrink:0}.piece-head strong{font-size:13px;line-height:1.25;display:block}.piece-head small{color:var(--muted);display:block;margin-top:5px;font-size:11px}
+.piece-stats{margin:9px 0 12px}.piece-stats>div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;color:#d4cbde}.piece-stats>div strong{color:#f2e4c6;font-variant-numeric:tabular-nums}.piece-stats .main-affix{padding:8px 0;margin-bottom:4px;color:#f6dfa8;border-bottom:1px solid #50415d;font-weight:650;font-size:15px}
+.empty-slot-state{text-align:center;border:1px dashed #3e3654;border-radius:8px;margin-top:13px;padding:20px 10px;color:var(--muted);font-size:12px}
+.relic-editor{margin:16px 0;scroll-margin-top:14px}.relic-editor .panel-head{margin-bottom:16px}.relic-editor .checkrow{margin:12px 0}.main-affix-editor{margin:14px 0;padding:16px;border:1px solid #6c583e;border-radius:10px;background:linear-gradient(120deg,#30273a,#201d2d)}.main-affix-editor h3{color:var(--gold)}.substats-fields{margin:8px 0 16px}.substats-fields input:disabled{opacity:.35;cursor:not-allowed}
+.relic-overview{margin-bottom:16px}.relic-overview .btn{margin-top:8px}
+.catalog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:15px}.catalog-set{display:flex;align-items:flex-start;gap:10px;padding:12px;background:#1d1b2c;border:1px solid var(--border);border-radius:8px}.catalog-set img{width:48px;height:48px;object-fit:contain}.catalog-set strong{font-size:13px;color:var(--gold)}.catalog-set small{display:block;color:#bcb5ce;font-size:12px;line-height:1.5;margin-top:5px}
+.relic-passives-grid,.combat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.relic-passive-card,.combat-card{min-width:0;align-self:start;padding:15px}
+.set-detail{margin:12px 0 0}.set-detail>summary{display:flex;gap:9px;align-items:center;padding:11px;cursor:pointer;font-size:13px;font-weight:650;color:#e3c990}.set-detail>summary img{width:32px;height:32px;object-fit:contain}.set-detail>summary span{margin-left:auto;color:var(--muted);font-size:11px}
+.rule-row{display:flex;gap:8px;padding:10px 9px;border-top:1px solid #393148;font-size:12px;line-height:1.5}.rule-row>div{min-width:0;flex:1}.rule-row.locked{opacity:.5}.rule-badge{align-self:flex-start;border:1px solid #675477;background:#332842;color:#e6c6fe;padding:1px 5px;border-radius:4px;font-size:10px}.rule-row small{display:block;font-size:11px;line-height:1.4;margin:4px 0}.rule-row .field{margin:9px 0 0}.rule-row .checkrow{margin:8px 0 0;font-size:12px}.rule-row input[type=number]{max-width:150px}.condition-multi label{display:flex}
+.combat-table{margin-top:14px}.combat-table>div{display:grid;grid-template-columns:minmax(0,1fr) 75px 80px;gap:7px;padding:7px 0;border-bottom:1px solid #2e293b;font-size:12px;align-items:center}.combat-table>div:first-child{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.03em}.combat-table>div>*:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.combat-table strong{font-size:13px;color:#f3dec2}.combat-table strong.greentext{color:var(--green)}
+@media(max-width:1050px){.inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.build-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.equipped-mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.inventory-grid,.relic-passives-grid,.combat-grid,.catalog-list{grid-template-columns:1fr}.build-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.build-stat{padding:10px 7px}.build-stat strong{font-size:18px}.catalog-list{padding:8px}.relic-edit-top{grid-template-columns:1fr}.relic-editor .substats-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.relic-editor .main-affix-editor{padding:12px}.combat-table>div{grid-template-columns:minmax(0,1fr) 65px 70px}}
