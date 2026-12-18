@@ -7,7 +7,7 @@ let data={};
 const window={scrollTo(){},confirm(){return true}};
 const ctx={window,document,localStorage:{getItem:k=>data[k],setItem:(k,v)=>data[k]=v},console,setTimeout:()=>0,clearTimeout(){}};
 vm.createContext(ctx);
-for(const f of ['relic-data.js','relic-engine.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+for(const f of ['relic-data.js','cone-meta.js','relic-engine.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
 const R=ctx.window.HSRRelics, n=x=>Math.round(x*100)/100;
 assert.equal(Object.keys(R.sets).length,64);
 assert(Object.values(R.sets).every(s=>s.rules.length>0&&s.rules.some(r=>r.t===2)));
@@ -29,6 +29,13 @@ state.relics[2].setId='114';state.relics[3].setId='114';state.config.relicCondit
 const manual={...a,buildMode:'manual',set4:'114',planar:'329',spd:170,def:400,hp:1000,atk:800,cr:50,cd:100};
 sim=R.compute(state,[manual,b]);assert.equal(sim.sheets.a.spd,170);assert.equal(n(sim.stats.a.spd),183.2);
 const sw={...manual,id:'a',set4:'129',planar:'325'};state.config.relicConditions.a={'129-2':50};sim=R.compute(state,[sw]);sim.finish({a:80});assert.equal(sim.stats.a.ignoreElation,20);assert.equal(sim.stats.a.cd,132);
+assert.equal(Object.keys(R.cones).length,172);
+assert(Object.values(R.cones).every(c=>c.id&&c.icon&&c.preview&&c.desc&&c.params.length===5));
+assert.equal(R.resolveConeId({coneName:'Champigaga'}),'21064');
+const champ={...a,coneId:'21064',coneS:5,coneAutoStats:true};
+assert.equal(R.sheet({relics:[],config:{}},champ).elation,20);
+assert.equal(R.sheet({relics:[],config:{}},{...champ,path:'Armonía'}).elation,0);
+assert.equal(R.sheet({relics:[],config:{}},{...champ,coneAutoStats:false}).elation,0);
 console.log('Engine: stat aggregation, 2+2 split, group buffs, no double count, Elation thresholds passed.');
 // exercise all sets and every page to detect exceptions
 for(const [id,set] of Object.entries(R.sets)){const ch={...manual,set4:set.planar?'':id,planar:set.planar?id:'',manualStats:{res:100,ehr:100,break:300,elation:100},spd:200,def:5000,cd:180,hp:8000,atk:4000,cr:80};const settings={};for(const rule of set.rules){if(rule.input){const i=rule.input;settings[rule.id]=i.kind==='check'?true:i.kind==='number'?i.max:i.kind==='multi'?['b']:i.kind==='ally'?'b':{a:2,b:2}}}const t={relics:[],config:{relicConditions:{a:settings}}};let r=R.compute(t,[ch,b]);r.finish({a:100,b:100});for(const x of Object.values(r.stats))for(const v of Object.values(x))assert(Number.isFinite(v),id)}
@@ -40,4 +47,6 @@ for(const page of ['inicio','equipos','personajes','simulador','reliquias','obje
 A.ui.relicFilter='sw';A.ui.showRelicForm=true;A.ui.page='reliquias';A.render();assert(nodes.get('#app').innerHTML.includes('id="rmainKey"'));
 A.state.characters.sw.buildMode='relics';A.ui.page='personajes';A.render();assert(nodes.get('#app').innerHTML.includes('Bonificaciones adicionales'));
 A.state.relics.push({id:'test',owner:'sw',setId:'114',slot:'Cabeza',level:15,mainKey:'hpFlat',subs:{spd:10}});A.ui.page='simulador';A.render();assert(nodes.get('#app').innerHTML.includes('Pasivas de reliquias'));
-console.log('UI render and storage passed.');
+A.ui.page='personajes';A.ui.char='sw';A.ui.conePicker='sw';A.ui.coneQuery='Champigaga';A.render();assert(nodes.get('#app').innerHTML.includes('1 de 172 conos'));assert(nodes.get('#app').innerHTML.includes('Batalla campal'));assert(nodes.get('#app').innerHTML.includes('image/light_cone_preview/21064.png'));
+console.log('UI render, cone catalog and storage passed.');
+
