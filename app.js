@@ -24,7 +24,7 @@ var catalog=[
 ["aha","Nihilux / Eón ★ Aha","1511",106,"Exultación","Soporte"],
 ["pearl","Perla","1503",99,"Exultación","Sustain"],
 ["ever","Evernight / Larganoche","1413",99,"Reminiscencia","DPS"],
-["sum","Summeretto",null,100,"Reminiscencia","Soporte"],
+["sum","Robin Summeretto","1512",100,"Reminiscencia","Soporte"],
 ["cyrene","Cirene","1415",99,"Reminiscencia","Soporte"],
 ["hyacine","Hyacine","1409",110,"Reminiscencia","Sustain"],
 ["dhil","Dan Heng IL","1213",102,"Destrucción","DPS"],
@@ -54,7 +54,7 @@ var cones={aha:["23065",1,"Al primer eco de Aha"],sw:["",5,"Champigaga"],yao:[""
 var ownedMissing=["pearl","sum"];
 var result={v:2,characters:{},teams:[
 {id:"elation",name:"I'll pray elat",subtitle:"Monoexultación premium",type:"Exultación",members:["sw","yao","aha","pearl"],actual:["sw","yao","aha","huohuo"],description:"Objetivo premium: velocidad, pasivas y Momentos Aha."},
-{id:"evernight",name:"ForEvernight",subtitle:"Reminiscencia",type:"Reminiscencia",members:["ever","sum","cyrene","hyacine"],actual:["ever","rmc","cyrene","hyacine"],description:"Evernight, Summeretto, Cirene, Hyacine; alternativa Trazacaminos para combates cortos."},
+{id:"evernight",name:"ForEvernight",subtitle:"Reminiscencia",type:"Reminiscencia",members:["ever","sum","cyrene","hyacine"],actual:["ever","rmc","cyrene","hyacine"],description:"Evernight, Robin Summeretto, Cirene, Hyacine; alternativa Trazacaminos para combates cortos."},
 {id:"btw",name:"2pj btw",subtitle:"Consumo de puntos de habilidad",type:"Híbrido",members:["dhil","chispa","sparkle","huohuo"],actual:["dhil","chispa","sparkle","huohuo"],description:"Imbibitor, Chispa, Sparkle y Huohuo. Sparkle alimenta a Chispa y a Imbibitor."}
 ],relics:[],goals:[
 {id:"g1",text:"Conseguir a Perla y activar monoexultación premium",team:"elation",priority:"Alta",done:false},
@@ -63,7 +63,7 @@ var result={v:2,characters:{},teams:[
 {id:"g4",text:"Yao Guang: estudiar el techo de 320 VEL en combate",team:"elation",priority:"Alta",done:false},
 {id:"g5",text:"Perla: alcanzar 6000 DEF si los buffs lo permiten",team:"elation",priority:"Media",done:false},
 {id:"g6",text:"Nihilux: mantener 150+ VEL y mejorar críticos",team:"elation",priority:"Media",done:false},
-{id:"g7",text:"Conseguir a Summeretto para Evernight",team:"evernight",priority:"Alta",done:false},
+{id:"g7",text:"Conseguir a Robin Summeretto para Evernight",team:"evernight",priority:"Alta",done:false},
 {id:"g8",text:"Optimizar Sparkle 160+ VEL sin perder demasiado Daño CRIT",team:"btw",priority:"Media",done:false},
 {id:"g9",text:"Planificar Eidolones de Firefly Finality (no confirmados)",team:"btw",priority:"Baja",done:false},
 {id:"g10",text:"Guardar selectores y revisar si algún día incorporan a Seele",team:"btw",priority:"Media",done:false}
@@ -77,12 +77,17 @@ var result={v:2,characters:{},teams:[
 {id:"pearlE1",name:"Perla E1 · Exultación",type:"elation",amount:60,target:"all",requires:"pearl",minE:1,condition:"4 unidades de Exultación",duration:"Según kit",active:true,source:"Kit (revisable)",builtin:true},
 {id:"ahaSkill",name:"Nihilux · Emanadora",type:"elation",amount:20,target:"sw",requires:"aha",minE:0,condition:"Elegir a Silver Wolf como objetivo",duration:"Según kit",active:true,source:"Hipótesis editable",builtin:true},
 {id:"huohuoE1",name:"Huohuo E1 · velocidad",type:"spdPct",amount:12,target:"all",requires:"huohuo",minE:1,condition:"Condición de E1 activa",duration:"Según kit",active:true,source:"Kit (revisable)",builtin:true}
-],pulls:{jades:0,tickets:0,pity:0,guaranteed:false,selectors:3,selectorProgress:2,selectorGoal:2,cost:160,targets:[{name:"Perla",count:1,priority:"Alta",done:false},{name:"Summeretto",count:1,priority:"Alta",done:false},{name:"Yao Guang E2",count:2,priority:"Media",done:false},{name:"Silver Wolf E6",count:6,priority:"Largo plazo",done:false}]},config:{ahacone:true,yaoShare:true,mode:"future",eidolonMode:"future",team:"elation",additionalYao:0}};
+],pulls:{jades:0,tickets:0,pity:0,guaranteed:false,selectors:3,selectorProgress:2,selectorGoal:2,cost:160,targets:[{name:"Perla",count:1,priority:"Alta",done:false},{name:"Robin Summeretto",count:1,priority:"Alta",done:false},{name:"Yao Guang E2",count:2,priority:"Media",done:false},{name:"Silver Wolf E6",count:6,priority:"Largo plazo",done:false}]},config:{ahacone:true,yaoShare:true,mode:"future",eidolonMode:"future",team:"elation",additionalYao:0}};
 catalog.forEach(function(a){var k=a[0];result.characters[k]={id:k,name:a[1],asset:a[2],baseSPD:a[3],path:a[4],role:a[5],owned:ownedMissing.indexOf(k)<0,spd:spd[k]||0,def:def[k]||0,hp:hp[k]||0,atk:0,cr:crit[k]?crit[k][0]:0,cd:crit[k]?crit[k][1]:0,e:es[k]||0,plannedE:plans[k]||0,coneId:cones[k]?cones[k][0]:"",coneName:cones[k]?cones[k][2]:"Sin registrar",coneS:cones[k]?cones[k][1]:1,set4:relicSets[k]||"",planar:planars[k]||"",notes:"",provenance:"Datos de conversación / validar si cambió el equipo"}});
 return result
 };
 var state;
 try{var raw=localStorage.getItem(KEY);state=raw?JSON.parse(raw):defaults();if(!state||!state.v||!state.characters||!state.teams)throw Error("Datos incompatibles")}catch(e){state=defaults()}
+if(state.characters.sum){state.characters.sum.name="Robin Summeretto";state.characters.sum.asset="1512";}
+function robinName(t){return typeof t==="string"?t.replace(/\b(?:Robin )?Summeretto\b/g,"Robin Summeretto"):t;}
+state.teams.forEach(function(t){t.description=robinName(t.description)});
+state.goals.forEach(function(g){g.text=robinName(g.text)});
+state.pulls.targets.forEach(function(t){t.name=robinName(t.name)});
 var ui={page:"inicio",char:"sw",team:"elation",teamMode:"future",editBuff:null,showBuffForm:false,relicFilter:"all",editRelic:null,showRelicForm:false,goalEdit:false,pullEdit:false};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));var d=$(".saving");if(d)d.innerHTML='<span class="save-dot"></span> Guardado en este dispositivo'}catch(e){notify("El navegador no permitió guardar: exporta una copia JSON")}}
 function notify(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(notify.timeout);notify.timeout=setTimeout(function(){t.classList.remove("show")},2900)}
