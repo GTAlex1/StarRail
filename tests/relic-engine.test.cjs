@@ -7,7 +7,7 @@ let data={};
 const window={scrollTo(){},confirm(){return true}};
 const ctx={window,document,localStorage:{getItem:k=>data[k],setItem:(k,v)=>data[k]=v},console,setTimeout:()=>0,clearTimeout(){}};
 vm.createContext(ctx);
-for(const f of ['relic-data.js','cone-meta.js','relic-engine.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+for(const f of ['relic-data.js','cone-meta.js','relic-engine.js','build-import.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
 const R=ctx.window.HSRRelics, n=x=>Math.round(x*100)/100;
 assert.equal(Object.keys(R.sets).length,64);
 assert(Object.values(R.sets).every(s=>s.rules.length>0&&s.rules.some(r=>r.t===2)));
@@ -49,4 +49,5 @@ A.state.characters.sw.buildMode='relics';A.ui.page='personajes';A.render();asser
 A.state.relics.push({id:'test',owner:'sw',setId:'114',slot:'Cabeza',level:15,mainKey:'hpFlat',subs:{spd:10}});A.ui.page='simulador';A.render();assert(nodes.get('#app').innerHTML.includes('Pasivas de reliquias'));
 A.ui.page='personajes';A.ui.char='sw';A.ui.conePicker='sw';A.ui.coneQuery='Champigaga';A.render();assert(nodes.get('#app').innerHTML.includes('1 de 172 conos'));assert(nodes.get('#app').innerHTML.includes('Batalla campal'));assert(nodes.get('#app').innerHTML.includes('data-action="toggle-cones" data-char-id="sw"'));assert(nodes.get('#app').innerHTML.includes('image/light_cone_preview/21064.png'));
 console.log('UI render, cone catalog and storage passed.');
+
 
